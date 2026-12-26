@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a14">
+<title>Worship Pads</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Worship Pads</div>
+  <div class="top-actions">
+    <button id="stopAll" class="btn danger">Detener todo</button>
+    <button id="editToggle" class="btn">Editar</button>
+  </div>
+</header>
+
+<div class="master">
+  <span>Volumen general</span>
+  <input id="masterVol" type="range" min="0" max="1" step="0.01">
+</div>
+
+<main>
+  <!-- Pestaña: Pad ambiental por tonalidad -->
+  <section id="tab-pad" class="tab active">
+    <div class="now" id="padNow">Toca un tono para empezar</div>
+    <div class="keys" id="keys"></div>
+    <div class="controls">
+      <div class="opt"><span>Sonido del pad</span><div class="chips" id="padTypes"></div></div>
+      <div class="opt"><span>Acorde</span><div class="chips" id="thirds"></div></div>
+      <label>Volumen <input id="padVol" type="range" min="0" max="1" step="0.01"></label>
+      <label>Brillo <input id="padBright" type="range" min="0" max="1" step="0.01"></label>
+      <label>Fade <span id="padFadeVal"></span><input id="padFade" type="range" min="0.5" max="10" step="0.5"></label>
+      <label class="check"><input id="shimmer" type="checkbox"> Shimmer (brillo arriba)</label>
+    </div>
+    <p class="hint">Toca otro tono para cambiar con crossfade. Toca el mismo para apagarlo.</p>
+  </section>
+
+  <!-- Pestaña: Batería -->
+  <section id="tab-drums" class="tab">
+    <div class="chips banks" id="banks-drums"></div>
+    <div class="grid" id="gridDrums"></div>
+    <p class="hint sfxHint">Toca <b>Editar</b> (o mantén presionado un pad) para poner tu propio sonido. ♪ = suena en el tono elegido.</p>
+  </section>
+
+  <!-- Pestaña: Ambiente -->
+  <section id="tab-sfx" class="tab">
+    <div class="bankrow"><div class="chips banks" id="banks-amb"></div><span class="keyBadge"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint sfxHint">Toca <b>Editar</b> (o mantén presionado un pad) para poner tu propio sonido. ♪ = suena en el tono elegido.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="tab-pad" class="active">Pad por tono</button>
+  <button data-tab="tab-drums">Batería</button>
+  <button data-tab="tab-sfx">Ambiente</button>
+</nav>
+
+<!-- Editor de pad -->
+<div id="editor" class="sheet hidden">
+  <div class="sheet-body">
+    <h2>Editar pad</h2>
+    <label>Nombre <input id="edName" type="text" maxlength="18"></label>
+    <div class="colors" id="edColors"></div>
+    <div class="row">
+      <label>Modo
+        <select id="edMode">
+          <option value="loop">Loop (toca = enciende / apaga)</option>
+          <option value="oneshot">Una vez (toca = suena)</option>
+        </select>
+      </label>
+    </div>
+    <label>Volumen <input id="edVol" type="range" min="0" max="1.5" step="0.01"></label>
+    <label>Reverb <input id="edRev" type="range" min="0" max="1" step="0.01"></label>
+    <label>Fade entrada/salida <span id="edFadeVal"></span><input id="edFade" type="range" min="0" max="8" step="0.5"></label>
+    <div class="src">
+      <div id="edSrc" class="src-name"></div>
+      <label class="btn file">Elegir audio del celular<input id="edFile" type="file" accept="audio/*"></label>
+      <label>o sonido incluido
+        <select id="edBuiltin"></select>
+      </label>
+    </div>
+    <div class="row buttons">
+      <button id="edTest" class="btn">Probar</button>
+      <button id="edClear" class="btn danger">Vaciar pad</button>
+    </div>
+    <button id="edReset" class="btn">Volver al sonido original</button>
+    <div class="row buttons">
+      <button id="edCancel" class="btn">Cancelar</button>
+      <button id="edSave" class="btn primary">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script src="sounds.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
